@@ -96,7 +96,7 @@ const propTypes = {
   dispatch: PropTypes.func.isRequired,
 };
 
-export default class COMPONENT extends Component {
+class COMPONENT extends Component {
   componentWillMount() {
     const { dispatch, apiVar } = this.props;
     dispatch(apiActionIfNeeded(apiVar));
@@ -128,6 +128,8 @@ export default class COMPONENT extends Component {
 }
 
 COMPONENT.propTypes = propTypes;
+
+export default COMPONENT;
 ```
 
 container:
