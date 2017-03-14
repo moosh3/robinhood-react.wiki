@@ -5,29 +5,49 @@ import { apiUrl, endpoints } from '../constants/Robin';
 import * as types from '../constants/ActionTypes';
 import { constructUrl, checkStatus } from '../shared/Utils';
 
-export function getApiData(*args)) {
+
+export function requestApiData(*args) {
+  return {type: REQUEST_API_DATA, *args};
+}
+
+export function recieveApiData(*args) {
+  return {type: RECEIVE_API_DATA, *args: json.data};
+}
+
+function fetchApiData(*args)) {
   return dispatch =>
     fetch(constructUrl(*args))
       .then(checkStatus)
-      .then(res => res.json())
-      .then(res => dispatch(apiSuccess))
-      .catch(error => apiFailure(error));
+      .then(response => response.json())
+      .then(json => dispatch(recieveApiData))
+      .catch(error => console.log(error));
 }
 
-export function apiSuccess(res) {
-  return {type: API_SUCCESS, res};
+function shouldFetchApiData(*args) {
+  const data = state.apiData[*arg]
+  if (!data) {
+    return true
+  }
+  if (data.isFetching) {
+    return false
+  }
+  return true
 }
 
-export function apiFailure(error) {
-  return {type: API_FAILURE, error};
+function fetchApiDataIfNeeded(*args) {
+  return (dispatch, getState) => {
+    if (shouldFetchApiData(getState(), *args)) {
+      return dispatch(fetchApiData(*args))
+    }
+  }
 }
 ```
 
 action type:
 
 ```Javascript
-export const API_REQUEST = 'API_REQUEST';
-export const REQUEST_SUCCESS = 'REQUEST_SUCCESS';
+export const RECIEVE_API_DATA = 'RECIEVE_API_DATA';
+export const REQUEST_API_DATA = 'REQUEST_API_DATA';
 export const REQUEST_FAILURE = 'REQUEST_FAILURE';
 ```
 
